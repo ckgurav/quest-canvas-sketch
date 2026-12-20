@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/CanvasTraceMain.unity
+    guid: 90d03b79de9a440659b46c1115d71b1f
+  m_configObjects:
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 08912f0e3bd5043278e0808f0d8d427f, type: 2}
+  m_UseUCBPForAssetBundles: 0

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CanvasTrace Studio — Quest 3S Sketch Prep</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">CT</div>
+      <div>
+        <h1>CanvasTrace Studio</h1>
+        <p>Noise-Free Baseline Sketch Prep &amp; Meta Quest 3S Sync</p>
+      </div>
+    </div>
+    <div class="connection-pill" id="connectionPill">
+      <span class="dot"></span>
+      <span id="serverEndpointText">Detecting Wi-Fi Sync URL...</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Sidebar: Upload & Sketch Extraction Controls -->
+    <aside class="panel controls-panel">
+      <section class="control-group">
+        <h2>1. Reference Photo</h2>
+        <div class="upload-actions">
+          <label class="btn btn-secondary file-btn">
+            <input type="file" id="fileInput" accept="image/*" hidden />
+            Upload Photo
+          </label>
+          <button type="button" class="btn btn-ghost" id="sampleBtn">Load Sample Still Life</button>
+        </div>
+        <input
+          type="text"
+          id="sketchTitle"
+          class="text-input"
+          placeholder="Sketch name (e.g., Portrait Study 16x20)"
+          value="Canvas Study"
+        />
+
+        <div class="field-row">
+          <label for="aspectSelect">Canvas Aspect Ratio</label>
+          <select id="aspectSelect" class="select-input">
+            <option value="original">Original Photo Ratio</option>
+            <option value="0.8">4:5 Portrait (16×20", 8×10")</option>
+            <option value="0.75">3:4 Portrait (18×24", 9×12")</option>
+            <option value="0.6667">2:3 Portrait (24×36", 12×18")</option>
+            <option value="1.25">5:4 Landscape (20×16")</option>
+            <option value="1.3333">4:3 Landscape (24×18")</option>
+            <option value="1">1:1 Square Canvas</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <h2>2. Noise Removal &amp; Contour Extraction</h2>
+
+        <div class="segmented" role="radiogroup" aria-label="Sketch Extraction Algorithm">
+          <button type="button" class="seg-btn active" data-mode="contour">Clean Contours</button>
+          <button type="button" class="seg-btn" data-mode="xdog">Artist Pencil (XDoG)</button>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-header">
+            <label for="noiseSmoothing">Noise Smoothing</label>
+            <span id="noiseSmoothingVal">2.4</span>
+          </div>
+          <input type="range" id="noiseSmoothing" min="0.4" max="7.0" step="0.2" value="2.4" />
+          <small>Blurs away skin/fabric/foliage texture before finding edges</small>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-header">
+            <label for="detailLevel">Structure Detail</label>
+            <span id="detailLevelVal">50%</span>
+          </div>
+          <input type="range" id="detailLevel" min="8" max="92" step="1" value="50" />
+          <small>Lower = main outer silhouette only; Higher = internal features</small>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-header">
+            <label for="speckleCleanup">Speckle Dust Cleanup</label>
+            <span id="speckleCleanupVal">2 passes</span>
+          </div>
+          <input type="range" id="speckleCleanup" min="0" max="5" step="1" value="2" />
+          <small>Strips isolated stray dots while keeping connected lines</small>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-header">
+            <label for="lineWeight">Line Thickness</label>
+            <span id="lineWeightVal">0.65 px (Hairline)</span>
+          </div>
+          <input type="range" id="lineWeight" min="0.25" max="3.0" step="0.05" value="0.65" />
+          <small>0.25–0.85 = ultra-fine hairline so projected lines stay razor-thin on large canvas</small>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-header">
+            <label for="contrast">Subject Contrast Boost</label>
+            <span id="contrastVal">1.15×</span>
+          </div>
+          <input type="range" id="contrast" min="0.7" max="2.0" step="0.05" value="1.15" />
+        </div>
+      </section>
+
+      <section class="control-group">
+        <h2>3. Quest 3S Passthrough Visibility</h2>
+        <div class="field-row">
+          <label>Overlay Line Color</label>
+          <div class="color-swatches" id="colorSwatches">
+            <button type="button" class="swatch active" data-color="#00f0ff" style="background:#00f0ff" title="High-Vis Cyan (Best on white canvas)"></button>
+            <button type="button" class="swatch" data-color="#ff2a85" style="background:#ff2a85" title="High-Vis Magenta"></button>
+            <button type="button" class="swatch" data-color="#10e878" style="background:#10e878" title="Emerald Green"></button>
+            <button type="button" class="swatch" data-color="#ffb800" style="background:#ffb800" title="Warm Amber"></button>
+            <button type="button" class="swatch" data-color="#1a1a1a" style="background:#1a1a1a" title="Charcoal Pencil"></button>
+            <button type="button" class="swatch" data-color="#ffffff" style="background:#ffffff" title="Chalk White (For dark gesso)"></button>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="gridSelect">Alignment &amp; Proportion Grid</label>
+          <select id="gridSelect" class="select-input">
+            <option value="frame_only">Outer Canvas Border Only</option>
+            <option value="thirds" selected>Rule of Thirds (3×3) + Border</option>
+            <option value="quarters_diag">Painter's 4×4 + Diagonals + Border</option>
+            <option value="none">None (Pure Lines Only)</option>
+          </select>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="flipHorizontal" />
+          <label for="flipHorizontal">Mirror Horizontally</label>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center Stage: Interactive Canvas Preview & Eraser Touch-up -->
+    <section class="stage-area">
+      <div class="stage-toolbar">
+        <div class="toolbar-left">
+          <button type="button" class="btn btn-tool" id="eraserToggleBtn">
+            Touch-up Eraser: Off
+          </button>
+          <div class="eraser-size-wrap" id="eraserSizeWrap" hidden>
+            <label for="eraserSize">Brush</label>
+            <input type="range" id="eraserSize" min="8" max="80" value="28" />
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="resetMaskBtn">Reset Erased</button>
+        </div>
+
+        <div class="toolbar-right">
+          <span class="bg-label">Simulate Surface:</span>
+          <button type="button" class="bg-chip active" data-bg="canvas-white">White Canvas</button>
+          <button type="button" class="bg-chip" data-bg="canvas-linen">Raw Linen</button>
+          <button type="button" class="bg-chip" data-bg="dark-passthrough">Dark Studio</button>
+          <button type="button" class="bg-chip" data-bg="compare-ref">Hold to Peek Photo</button>
+        </div>
+      </div>
+
+      <div class="canvas-viewport surface-canvas-white" id="canvasViewport">
+        <canvas id="previewCanvas" width="960" height="720"></canvas>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn-secondary" id="downloadPngBtn">
+          Download Transparent PNG (For Direct Quest Upload)
+        </button>
+        <button type="button" class="btn btn-primary" id="pushToQuestBtn">
+          Send to Meta Quest 3S
+        </button>
+      </div>
+      <div class="status-toast" id="statusToast" hidden></div>
+    </section>
+
+    <!-- Right Sidebar: Quest Sync Queue & Pairing Instructions -->
+    <aside class="panel queue-panel">
+      <section class="control-group">
+        <h2>Quest 3S Sync Queue</h2>
+        <div class="sync-box">
+          <p class="sync-label">Quest App Auto-Discovery Active</p>
+          <code id="questSyncIp">http://localhost:8787</code>
+          <p class="sync-hint">
+            Keep your Quest 3S on the same Wi-Fi. In the <strong>CanvasTrace</strong> Quest app, tap
+            <strong>Sync Companion</strong> (auto-detected via UDP or enter IP above), or copy the PNG to
+            <code>Pictures/CanvasTrace</code> on Quest.
+          </p>
+        </div>
+      </section>
+
+      <section class="control-group queue-list-section">
+        <div class="queue-header">
+          <h2>Pushed Sketches</h2>
+          <span class="badge" id="sketchCountBadge">0</span>
+        </div>
+        <div id="sketchList" class="sketch-list">
+          <p class="empty-state">No sketches pushed yet. Click "Send to Meta Quest 3S" to queue one.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/sketch-engine.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

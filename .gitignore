@@ -1,0 +1,41 @@
+# macOS & OS files
+.DS_Store
+Thumbs.db
+
+# Node / Companion Studio
+node_modules/
+*.log
+companion-studio/storage/*
+!companion-studio/storage/.gitkeep
+
+# Unity generated & local build folders
+unity-quest-app/[Ll]ibrary/
+unity-quest-app/[Tt]emp/
+unity-quest-app/[Oo]bj/
+unity-quest-app/[Bb]uild/
+unity-quest-app/[Bb]uilds/
+unity-quest-app/[Ll]ogs/
+unity-quest-app/[Uu]serSettings/
+unity-quest-app/[Mm]emoryCaptures/
+unity-quest-app/[Rr]ecordings/
+unity-quest-app/.utmp/
+unity-quest-app/*.app/
+unity-quest-app/*.apk
+unity-quest-app/*.aab
+unity-quest-app/*.csproj
+unity-quest-app/*.sln
+unity-quest-app/*.unityproj
+unity-quest-app/*.pidb
+unity-quest-app/*.booproj
+unity-quest-app/*.svd
+unity-quest-app/*.pdb
+unity-quest-app/*.mdb
+unity-quest-app/*.opendb
+unity-quest-app/*.VC.db
+unity-quest-app/sysinfo.txt
+unity-quest-app/crashlytics-build.properties
+unity-quest-app/RuntimeActionBindings.json
+unity-quest-app/Assets/Resources/CompanionBuildInfo.json
+unity-quest-app/Assets/Resources/CompanionBuildInfo.json.meta
+unity-quest-app/Assets/Resources/OVRBuildConfig.asset
+unity-quest-app/Assets/Resources/OVRBuildConfig.asset.meta
